@@ -1,0 +1,9 @@
+project: savantenvs/kernel-msm
+target: fuzz_traceevent
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_traceevent/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_traceevent
+    libfuzzer: true
+    timeout: 10

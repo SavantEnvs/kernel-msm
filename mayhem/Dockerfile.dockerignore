@@ -1,0 +1,14 @@
+# Build-context filter for `docker build -f mayhem/Dockerfile .` (BuildKit reads this file in
+# preference to a root .dockerignore). The image must hold the FULL repo, .git history included
+# (the grader and the patch tier rebuild from it), so only local build output and editor cruft are
+# dropped. Tracked files must never match: mayhem/fuzz_libbpf_object/testsuite/*.o are seeds.
+mayhem/build/
+/fuzz_bootconfig*
+/fuzz_fdt*
+/fuzz_insn*
+/fuzz_libbpf_*
+/fuzz_traceevent*
+ctrf-report.json
+**/.DS_Store
+**/*.swp
+**/*~

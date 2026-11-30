@@ -1,0 +1,9 @@
+project: savantenvs/kernel-msm
+target: fuzz_insn
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_insn/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_insn
+    libfuzzer: true
+    timeout: 10
